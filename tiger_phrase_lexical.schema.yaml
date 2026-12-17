@@ -1,0 +1,15 @@
+# Compile the conventional shape-code prism over the shared main dictionary.
+schema:
+  schema_id: tiger_phrase_lexical
+  name: 虎码常规拼写索引（主方案依赖）
+  version: "2026-11-19.1"
+speller:
+  __include: tiger_base_spelling:/base
+  delimiter: "_'"
+translator:
+  dictionary: tiger_phrase_hertz
+  prism: tiger_phrase_lexical
+  enable_completion: false
+  enable_user_dict: false
+  max_homophones: 1
+  contextual_suggestions: false

@@ -1,0 +1,6 @@
+# Keep dictionary data, checksums and line endings identical on all checkouts.
+* -text
+*.bin binary
+*.gram binary
+/.gitattributes export-ignore
+/.gitignore export-ignore

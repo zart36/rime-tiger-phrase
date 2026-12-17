@@ -1,0 +1,11 @@
+patch:
+  schema_list:
+    - {schema: tiger_phrase}
+  switcher:
+    caption: "【选项】"
+    hotkeys:
+      - "F4"
+    fold_options: false
+  menu:
+    alternative_select_labels: [ 1, 2, 3, 4, 5 ]
+    page_size: 5

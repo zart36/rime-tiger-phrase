@@ -1,0 +1,39 @@
+# Loaded explicitly by tiger_phrase.schema.yaml. CC-BY-4.0.
+patch:
+  # Main translator ownership is in tiger_native_route; this patch owns options.
+  # Only these four controls appear in the daily scheme's F4 menu.
+  # A switch without state labels still initializes its option, but is hidden.
+  switches:
+    - { name: ascii_mode, states: [中, 英], reset: 0 }
+    - { name: extended_char, states: [全字集, 常用字], reset: 1 }
+    - { name: traditionalization, states: [简, 繁], reset: 0 }
+    - { name: emoji, states: [emoji关, emoji开], reset: 0 }
+    - {}  # 预留位置，保持个人设置中的开关序号不变。
+    - { name: full_shape, reset: 0 }
+    - { name: ascii_punct, reset: 0 }
+    - name: tiger_typo
+      reset: 1
+    - name: english_mix
+      reset: 1
+    - {}  # 预留位置，保持个人设置中的开关序号不变。
+    - { name: tiger_completion_hint, reset: 1 }  # English completion tails.
+    - { name: tiger_prediction, reset: 1 }
+    - { name: tiger_history_repeat, reset: 1 }
+  grammar/language: tiger-round6
+  grammar/collocation_max_length: 6
+  grammar/collocation_min_length: 2
+  grammar/collocation_penalty: -16
+  grammar/non_collocation_penalty: -11
+  grammar/weak_collocation_penalty: -27
+  grammar/rear_penalty: -21
+  # Main scheme only: neighbouring, transposed or repeated keys in a two-character word.
+  word_typo/enable: true
+  # At most one learned completion while typing. Preserve the native space/semicolon choices.
+  prediction/enable: true
+  english_mix:
+    dictionary: easy_en
+    tag: abc
+    enable_user_dict: false
+    enable_sentence: false
+    enable_encoder: false
+    enable_completion: true

@@ -1,0 +1,15 @@
+# Dictionary dependency only; not an enabled user profile. CC-BY-4.0.
+schema:
+  schema_id: tiger_fixed_entry
+  name: 固定入口视图依赖
+  version: "2026-10-16.03"
+speller:
+  alphabet: ";'zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA[]/@"
+  delimiter: "_'"
+  algebra:
+    - derive/^([A-Z])/\L$1/
+    - erase|^(\w+)\[(\w+)$|
+translator:
+  dictionary: tiger_fixed_entry
+  enable_user_dict: false
+  enable_completion: false

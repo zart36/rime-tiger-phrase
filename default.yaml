@@ -1,0 +1,16 @@
+# Rime base settings; personal choices live in default.custom.yaml.
+# CC-BY-4.0
+config_version: '0.40'
+recognizer:
+  patterns: {}
+key_binder:
+  bindings: []
+ascii_composer:
+  good_old_caps_lock: true
+  switch_key:
+    Caps_Lock: noop
+    Control_L: noop
+    Control_R: noop
+    Eisu_toggle: clear
+    Shift_L: commit_code
+    Shift_R: commit_text

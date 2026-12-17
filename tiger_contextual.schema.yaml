@@ -1,0 +1,10 @@
+# Compile the overlapping-key prism against this dictionary's own syllable IDs.
+schema:
+  schema_id: tiger_contextual
+  name: 虎码语料词组句索引
+  version: "2026-11-20.3"
+speller:
+  __include: tiger_common:/connected_spelling
+translator:
+  dictionary: tiger_contextual
+  enable_user_dict: false

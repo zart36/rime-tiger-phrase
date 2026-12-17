@@ -1,0 +1,20 @@
+# Deployment-only dictionary helper. CC-BY-4.0.
+schema:
+  schema_id: pinyin
+  name: 拼音反查（勿用）
+  version: "2026-10-10"
+engine:
+  translators: [script_translator]
+speller:
+  alphabet: "zyxwvutsrqponmlkjihgfedcba"
+  delimiter: " '"
+  algebra:
+    - xlit/āáǎàōóǒòēéěèīíǐìūúǔùǖǘǚǜü/aaaaooooeeeeiiiiuuuuvvvvv/
+    - xform/ń|ň|ǹ/en/
+    - xform/\bn\b/en/
+    - xform/ńg|ňg|ǹg/en/
+translator:
+  dictionary: pinyin
+  prism: pinyin
+  enable_user_dict: false
+  enable_completion: true

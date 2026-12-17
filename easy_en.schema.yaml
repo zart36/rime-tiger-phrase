@@ -1,0 +1,16 @@
+# Deployment-only English dictionary helper. CC-BY-4.0.
+schema:
+  schema_id: easy_en
+  name: 英文词库（勿用）
+  version: "2026-10-10"
+engine:
+  translators: [table_translator]
+speller:
+  alphabet: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA
+  delimiter: " '"
+translator:
+  dictionary: easy_en
+  enable_user_dict: false
+  enable_sentence: false
+  enable_encoder: false
+  enable_completion: true

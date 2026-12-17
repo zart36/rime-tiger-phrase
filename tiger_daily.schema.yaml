@@ -1,0 +1,8 @@
+# Native reverse index for short Chinese readings. CC-BY-4.0.
+schema:
+  schema_id: tiger_daily
+  name: 虎码日常短语模型
+  version: "2026-11-22.1"
+translator:
+  dictionary: tiger_daily
+  enable_user_dict: false

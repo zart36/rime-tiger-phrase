@@ -1,0 +1,8 @@
+# Auxiliary native reverse index used by the Tiger sentence ranker. CC-BY-4.0.
+schema:
+  schema_id: tiger_char_context
+  name: 虎码字串语境索引
+  version: '2026-11-20.5'
+translator:
+  dictionary: tiger_char_context
+  enable_user_dict: false

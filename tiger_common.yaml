@@ -1,0 +1,79 @@
+# Connected Tiger spelling and built-in components. CC-BY-4.0.
+connected_spelling:
+  __include: tiger_base_spelling:/base
+  __patch:
+    algebra/+:
+      # Retain overlapping shape-code boundaries in both native sentence indexes.
+      - xform/^!([a-z]+)$/$1/
+      - abbrev/^([A-Za-z]+)$/~$1/
+      - erase/^[A-Za-z]+$/
+      - xform/^~//
+
+connected_translator:
+  enable_user_dict: false
+  enable_completion: false
+  contextual_suggestions: true
+  max_homophones: 2
+  preedit_format:
+    - xform/([a-z]{1,4})[_]/$1␣/
+    - xform/([A-Z])/\L$1/
+    - xform/([¹²³⁴][a-z]+)[_']/$1/
+    - xform/([¹²³⁴])_/$1/
+
+config:
+  engine:
+    processors:
+      - ascii_composer
+      - recognizer
+      - key_binder
+      - speller
+      - punctuator
+      - selector
+      - navigator
+      - express_editor
+  key_binder:
+    bindings:
+      - {when: paging, accept: minus, send: Page_Up}
+      - {when: has_menu, accept: equal, send: Page_Down}
+      - {when: has_menu, accept: semicolon, send: KP_2}
+  recognizer:
+    import_preset: default
+    patterns:
+      punct: '^/([0-9]0?|[A-Za-z]+)$'
+      easy_en: "^'en[A-Za-z]*`?$"
+      reverse_lookup: "^`[a-z]*'?$"
+  punctuator:
+    __include: tiger_punctuator:/punctuator
+  reverse_lookup:
+    dictionary: pinyin
+    prefix: "`"
+    suffix: "'"
+    tips: "〔拼音〕"
+    preedit_format:
+      - xform/([nl])v/$1ü/
+      - xform/([nl])ue/$1üe/
+      - xform/([jqxy])v/$1u/
+    comment_format:
+      - xform|0||
+      - xform|[[]||
+  easy_en:
+    dictionary: easy_en
+    tag: easy_en
+    prefix: "'en"
+    tips: "〔英文〕"
+    enable_user_dict: false
+    enable_sentence: true
+    enable_encoder: false
+    enable_completion: true
+    preedit_format: ["xlit|_| |"]
+    comment_format: ["xlit|_| |"]
+  fast_symbol:
+    dictionary: fast_symbol
+    enable_user_dict: false
+    enable_sentence: false
+    enable_encoder: false
+    enable_completion: false
+  input_history:
+    input: z
+    size: 1
+    initial_quality: 0

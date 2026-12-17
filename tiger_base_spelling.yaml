@@ -1,0 +1,5 @@
+# Basic Tiger spelling rules shared by regular and connected input. CC-BY-4.0.
+base:
+  algebra:
+    - derive/^([A-Z])/\L$1/
+    - erase|^(\w+)\[(\w+)$|

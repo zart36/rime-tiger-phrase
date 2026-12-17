@@ -1,0 +1,61 @@
+# The native matcher identifies the active input. The fixed-code index selects its translator.
+patch:
+  engine/segmentors: ["ascii_segmentor", "matcher", "affix_segmentor@easy_en", "matcher@abc_route", "lua_segmentor@*hertz.entry_route", "punct_segmentor", "fallback_segmentor"]
+  engine/translators: ["punct_translator", "reverse_lookup_translator", "script_translator", "script_translator@fixed_entry", "script_translator@short_entry", "table_translator@easy_en", "table_translator@fast_symbol", "lua_translator@*hertz.assist_translator"]
+  translator/tag: dynamic_entry
+  common_sentence:
+    __include: tiger_common:/connected_translator
+    tag: dynamic_entry
+    dictionary: tiger_sentence_common
+  daily_sentence:
+    __include: tiger_common:/connected_translator
+    tag: dynamic_entry
+    dictionary: tiger_phrase_hertz
+  contextual_reading:
+    __include: tiger_common:/connected_translator
+    tag: dynamic_entry
+    dictionary: tiger_contextual
+    max_homophones: 4
+    prism: tiger_contextual
+  full_sentence:
+    tag: dynamic_entry
+    dictionary: tiger_phrase_hertz
+    prism: tiger_phrase_lexical
+    contextual_suggestions: true
+    enable_completion: false
+    enable_user_dict: false
+    max_homophones: 8
+  suffix_sentence:
+    tag: dynamic_entry
+    dictionary: tiger_phrase_hertz
+    contextual_suggestions: false
+    enable_completion: false
+    enable_user_dict: false
+    max_homophones: 1
+  # A stand-alone 1–4 key code keeps the normal-spelling prism. The fifth key
+  # automatically reopens the alternative splits in the main sentence prism.
+  short_entry:
+    tag: short_entry
+    dictionary: tiger_phrase_hertz
+    prism: tiger_phrase_lexical
+    contextual_suggestions: true
+    enable_completion: false
+    enable_user_dict: false
+    max_homophones: 8
+    preedit_format:
+      - "xform/([A-Z])/\\L$1/"
+  fixed_entry:
+    tag: fixed_entry
+    contextual_suggestions: false
+    dictionary: tiger_fixed_entry
+    enable_completion: false
+    enable_user_dict: false
+    max_homophones: 8
+    preedit_format:
+      - "xform/([a-z]{1,4})[_]/$1␣/"
+      - "xform/([A-Z])/\\L$1/"
+      - "xform/([¹²³⁴][a-z]+)[_']/$1/"
+      - "xform/([¹²³⁴])_/$1/"
+  abc_route:
+    patterns:
+      abc: "^[;'zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA\\[\\]/@][;'zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA\\[\\]/@_']*$"

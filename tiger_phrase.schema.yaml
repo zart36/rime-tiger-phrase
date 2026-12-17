@@ -1,0 +1,53 @@
+# Rime schema · local sentence profile
+# encoding: utf-8
+# CC-BY-4.0
+
+schema:
+  schema_id: tiger_phrase
+  name: "🐯·单句"
+  version: "1.0.0-rc.1"
+  author: [Hertz Hwang, "Rime 虎码字词句"]
+  description: 虎码字词句连打、全码盲打、独立英文候选
+  dependencies: [charset, pinyin, fast_symbol, easy_en, tiger_fixed_entry, tiger_phrase_lexical, tiger_sentence_common, tiger_contextual, tiger_char_context, tiger_daily]
+
+__include: tiger_common:/config
+__patch:
+  - tiger_personal:/patch
+  - tiger_native_route:/patch
+  - tiger_phrase.custom:/patch?
+
+engine:
+  # The complete main translator chain is owned by tiger_native_route:/patch.
+  filters:
+    - lua_filter@*hertz.assist_order
+    - lua_filter@*hertz.sentence_rank
+    - lua_filter@*hertz.word_typo
+    - lua_filter@*hertz.complete_first
+    - lua_filter@*hertz.progressive_prefix
+    - lua_filter@*hertz.typing_assist
+    - lua_filter@*hertz.lazy_opencc
+    - lua_filter@*hertz.history_repeat
+    - uniquifier
+
+speller:
+  __include: tiger_common:/connected_spelling
+  auto_select: true
+  max_code_length: 0
+  alphabet: ";'zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA[]/@"
+  delimiter: "_'"
+  auto_select_pattern: ^;\w+
+
+translator:
+  __include: tiger_common:/connected_translator
+  dictionary: tiger_phrase_hertz
+
+s2t:
+  opencc_config: filter_s2t/st_tu.json
+  option_name: traditionalization
+  tips: char
+
+emoji:
+  opencc_config: filter_emoji/emoji.json
+  option_name: emoji
+  tips: all
+  excluded_types: [completion, tiger_typo, tiger_word_typo, tiger_prediction]

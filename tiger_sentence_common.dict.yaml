@@ -1,0 +1,9 @@
+# Shared Tiger/Hertz lexicon, CC-BY-4.0.
+---
+name: tiger_sentence_common
+version: "2026-12-02.3"
+sort: by_weight
+use_preset_vocabulary: false
+import_tables: [dicts/tiger_in_charset, dicts/tiger_sentence_words]
+columns: [text, code, weight, stem]
+...

@@ -1,0 +1,16 @@
+# Rime 编译文件、用户状态和个人设置
+/build/
+/sync/
+/trash/
+/installation.yaml
+/user.yaml
+*.userdb*
+*.custom.yaml
+!/default.custom.yaml
+/custom_phrase*.txt
+/weasel.yaml
+*.log
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
